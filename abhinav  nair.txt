@@ -1,0 +1,118 @@
+#include <stdio.h>
+#include <string.h>
+
+#define MAX_ORDERS 50
+#define NAME_LENGTH 50
+
+int main(void)
+{
+    char itemName[MAX_ORDERS][NAME_LENGTH];
+    int quantity[MAX_ORDERS];
+    float price[MAX_ORDERS];
+    int count = 0, choice, i, searchNo;
+    float amount;
+
+    /* Repeat the menu until the user chooses Exit */
+    while (1)
+    {
+        printf("\n===== RESTAURANT SALES LOG =====\n");
+        printf("1. Take Order\n");
+        printf("2. View All Orders\n");
+        printf("3. Search Order by S.No.\n");
+        printf("4. Exit\n");
+        printf("Enter your choice: ");
+
+        if (scanf("%d", &choice) != 1)
+        {
+            printf("Invalid input. Program ended.\n");
+            break;
+        }
+
+        switch (choice)
+        {
+            case 1:
+                if (count == MAX_ORDERS)
+                {
+                    printf("Order storage is full.\n");
+                    break;
+                }
+
+                getchar(); /* Clear the newline before reading item name */
+
+                printf("Enter item name: ");
+                fgets(itemName[count], NAME_LENGTH, stdin);
+                itemName[count][strcspn(itemName[count], "\n")] = '\0';
+
+                printf("Enter quantity: ");
+                scanf("%d", &quantity[count]);
+
+                printf("Enter price per item: ");
+                scanf("%f", &price[count]);
+
+                if (quantity[count] <= 0 || price[count] < 0)
+                {
+                    printf("Invalid quantity or price. Order not saved.\n");
+                    break;
+                }
+
+                amount = quantity[count] * price[count];
+
+                printf("Order saved successfully! S.No.: %d\n", count + 1);
+                printf("Total amount: Rs. %.2f\n", amount);
+
+                count++;
+                break;
+
+            case 2:
+                if (count == 0)
+                {
+                    printf("No orders recorded.\n");
+                }
+                else
+                {
+                    printf("\nS.No.  Item                  Qty    Price       Amount\n");
+
+                    for (i = 0; i < count; i++)
+                    {
+                        amount = quantity[i] * price[i];
+
+                        printf("%-6d %-20s %-6d %-11.2f %.2f\n",
+                               i + 1, itemName[i], quantity[i],
+                               price[i], amount);
+                    }
+                }
+                break;
+
+            case 3:
+                printf("Enter order S.No. to search: ");
+                scanf("%d", &searchNo);
+
+                if (searchNo >= 1 && searchNo <= count)
+                {
+                    i = searchNo - 1;
+                    amount = quantity[i] * price[i];
+
+                    printf("\nOrder found\n");
+                    printf("S.No.: %d\n", searchNo);
+                    printf("Item: %s\n", itemName[i]);
+                    printf("Quantity: %d\n", quantity[i]);
+                    printf("Price per item: Rs. %.2f\n", price[i]);
+                    printf("Amount: Rs. %.2f\n", amount);
+                }
+                else
+                {
+                    printf("Order not found.\n");
+                }
+                break;
+
+            case 4:
+                printf("Thank you. Exiting Restaurant Sales Log.\n");
+                return 0;
+
+            default:
+                printf("Invalid choice. Please try again.\n");
+        }
+    }
+
+    return 0;
+}
